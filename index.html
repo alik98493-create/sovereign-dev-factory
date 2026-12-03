@@ -30,7 +30,7 @@ const $=i=>document.getElementById(i),OWNER="alik98493@gmail.com";
 const KEYS=JSON.parse(localStorage.getItem("owal_keys")||"{}");
 let isOwner=localStorage.getItem("owal_owner")===OWNER;
 function syncUI(){$("badge").textContent=isOwner?"👑 المالك الرسمي (Ali Karim)":"🌍 وضع البحث العام";$("authBtn").textContent=isOwner?"✅ المالك متصل":"🔐 دخول المالك الرسمي";}
-function ownerAuth(){const e=prompt("أدخل بريد المالك الرسمي:",OWNER);if(e&&e.trim().toLowerCase()===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;syncUI();$("out").textContent="👑 تم تفعيل الصلاحيات الكاملة ومحركات الذكاء السحابية.";}else alert("غير مطابق");}
+function ownerAuth(){const e=prompt("أدخل بريد المالك الرسمي للولوج الكامل:",OWNER);if(e&&e.trim().toLowerCase()===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;let k=JSON.parse(localStorage.getItem("owal_keys")||"{}");if(!k.g1){const k1=prompt("أدخل مفتاح Groq الأول (يُحفظ في جهازك فقط):");const k2=prompt("أدخل مفتاح Groq الثاني (اختياري):");if(k1)k.g1=k1.trim();if(k2)k.g2=k2.trim();localStorage.setItem("owal_keys",JSON.stringify(k));}syncUI();$("out").textContent="👑 أهلاً أستاذ علاوي — بيئة التطوير الكاملة والمحركات السحابية نشطة 100%.";}else alert("غير مطابق");}
 function tab(id,el){document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("act"));el.classList.add("act");["home","research","apps","market"].forEach(x=>$(x).style.display=x===id?"block":"none");if(id==="apps")renderApps();if(id==="market")loadMarket();}
 function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("غير مدعوم");const r=new SR();r.lang="ar-IQ";r.onresult=e=>{$("q").value=e.results[0][0].transcript;smartRun();};r.start();}
 async function askCloud(sys,prompt){
