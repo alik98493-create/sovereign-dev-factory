@@ -1,17 +1,17 @@
-﻿<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OWAL Sovereign Cloud v2.0</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Tahoma;color:#e2e8f0;background:radial-gradient(circle at 50% 0,#133b6b,#020617 75%);display:flex;flex-direction:column}
-header,.glass,.card,pre{background:#ffffff0d;backdrop-filter:blur(18px);border:1px solid #7dd3fc33;border-radius:16px}
-header{margin:10px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.nav{display:flex;gap:6px;flex-wrap:wrap}main{flex:1;max-width:1020px;width:100%;margin:0 auto;padding:10px;text-align:center}
-button,input,select{font:inherit;color:#fff;background:#0f172ad9;border:1px solid #38bdf855;border-radius:12px;padding:9px 13px;margin:3px}
-button{cursor:pointer;transition:.2s}button:hover{background:#0284c7}.act{background:#0284c766;border-color:#38bdf8}
-input{width:54%;min-width:230px}pre{padding:16px;text-align:right;white-space:pre-wrap;min-height:190px;line-height:1.75}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}.card{padding:15px;cursor:pointer}
-svg{width:115px;filter:drop-shadow(0 0 24px #38bdf866)}#mediaBox img{max-width:100%;border-radius:16px;margin-top:10px;border:1px solid #38bdf855}
-</style></head><body><header><div style="display:flex;align-items:center;gap:8px"><strong style="color:#38bdf8;font-size:18px">🦉 OWAL v2.0</strong><span id="badge" style="font-size:12px;background:#0f172a;padding:4px 10px;border-radius:20px;border:1px solid #38bdf844">وضع البحث العام</span></div>
-<div class="nav"><button class="act" onclick="tab('home',this)">🏠 غرفة العمليات</button><button onclick="tab('research',this)">🎓 البحوث والتقارير</button><button onclick="tab('apps',this)">📱 تطبيقاتي</button><button onclick="tab('market',this)">📈 الأسواق</button></div>
-<button id="authBtn" onclick="ownerAuth()">🔐 دخول المالك الرسمي</button></header><main>
-<div id="home">
+﻿<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OWAL — قمرة القيادة السيادية</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Tahoma;color:#e2e8f0;background:radial-gradient(circle at 50% 0,#133b6b,#020617 75%);display:flex;flex-direction:column;align-items:center}
+.top{width:100%;max-width:1060px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.glass,.studio{background:#ffffff0d;backdrop-filter:blur(20px);border:1px solid #7dd3fc33;border-radius:20px;width:100%;max-width:960px;padding:18px;margin:10px}
+.omni{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text]{flex:1;min-width:240px;font:inherit;color:#fff;background:#0f172ae6;border:1px solid #38bdf866;border-radius:14px;padding:12px 16px;outline:none}
+button,select{font:inherit;color:#fff;background:#0f172ae6;border:1px solid #38bdf855;border-radius:14px;padding:11px 16px;cursor:pointer;transition:.2s}
+button:hover{background:#0284c7;border-color:#7dd3fc}.pri{background:linear-gradient(135deg,#0284c7,#2563eb);border:none;font-weight:bold}
+svg{width:130px;filter:drop-shadow(0 0 28px #38bdf877);transition:.3s}.busy svg{filter:drop-shadow(0 0 36px #fbbf24dd);transform:scale(1.05)}
+#stage{min-height:260px;text-align:right;line-height:1.8;white-space:pre-wrap;margin-top:12px}
+canvas,iframe{width:100%;height:380px;border-radius:16px;border:1px solid #38bdf855;background:#020617}
+</style></head><body>
+<div class="top"><strong style="color:#38bdf8;font-size:19px">🦉 OWAL</strong><span id="st" style="font-size:13px;color:#7dd3fc">وضع البحث العام</span><button id="authBtn" onclick="ownerAuth()">🔐 دخول المالك</button></div>
+<div id="owlBox" style="text-align:center;margin-top:10px">
 <svg viewBox="0 0 200 180"><defs><radialGradient id="f" cy=".35"><stop stop-color="#a8896a"/><stop offset="1" stop-color="#2b1d14"/></radialGradient><radialGradient id="e"><stop offset=".4" stop-color="#fde047"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs>
 <path fill="url(#f)" d="M30 8 58 38Q100 22 142 38L170 8 166 62Q186 112 148 148L124 150 112 170 100 156 88 170 76 150 52 148Q14 112 34 62Z"/>
 <path fill="#e7d3b8" d="M100 66Q72 40 48 66Q34 100 62 124Q84 134 100 154Q116 134 138 124Q166 100 152 66Q128 40 100 66Z"/>
@@ -19,34 +19,57 @@ svg{width:115px;filter:drop-shadow(0 0 24px #38bdf866)}#mediaBox img{max-width:1
 <g fill="#050200"><circle cx="73" cy="87" r="9"/><circle cx="127" cy="87" r="9"/></g><g fill="#fff"><circle cx="69" cy="82" r="3"/><circle cx="123" cy="82" r="3"/></g>
 <path fill="#d97706" d="M91 98Q100 92 109 98Q106 118 100 128Q94 118 91 98Z"/>
 <path fill="none" stroke="#5b3f2a" stroke-width="4" d="M44 62Q70 52 98 74M156 62Q130 52 102 74"/></svg>
-<div class="glass" style="padding:12px"><input id="q" placeholder="اطلب: لعبة، برنامج، صورة، تقرير، أو سؤال ذكي...">
-<button onclick="mic()">🎙</button><select id="plat"><option value="Web">🌐 ويب</option><option value="Android">🤖 أندرويد</option><option value="iPhone">📱 آيفون</option><option value="Windows">🪟 ويندوز</option><option value="Linux">🐧 لينكس</option></select>
-<button onclick="smartRun()">🦉 نفّذ فوراً</button></div><div id="mediaBox"></div></div><div id="research" style="display:none"><h2>🎓 مختبر البحوث العلمية والتقارير الأكاديمية</h2><div class="glass" style="padding:12px"><input id="rq" placeholder="اكتب عنوان البحث أو الموضوع العلمي المفصل..."><button onclick="doResearch()">📚 إعداد البحث</button><button onclick="exportDoc()">📄 تصدير ملف Word للطباعة</button></div></div>
-<div id="apps" style="display:none"><h2>📱 معرض تطبيقاتي ومشاريعي</h2><div id="appsGrid" class="grid"></div></div>
-<div id="market" style="display:none"><h2>📈 رادار الأسواق والعملات الحي</h2><button onclick="loadMarket()">🔄 تحديث الأسعار الآن</button></div>
-<pre id="out" dir="auto">أهلاً أستاذ علاوي — منصة OWAL v2.0 السحابية جاهزة للعمل على الهاتف وحاسبة البيت.</pre></main>
-<script>
-const $=i=>document.getElementById(i),OWNER="alik98493@gmail.com";
-const KEYS=JSON.parse(localStorage.getItem("owal_keys")||"{}");
-let isOwner=localStorage.getItem("owal_owner")===OWNER;
-function syncUI(){$("badge").textContent=isOwner?"👑 المالك الرسمي (Ali Karim)":"🌍 وضع البحث العام";$("authBtn").textContent=isOwner?"✅ المالك متصل":"🔐 دخول المالك الرسمي";}
-function ownerAuth(){const e=prompt("أدخل بريد المالك الرسمي للولوج الكامل:",OWNER);if(e&&e.trim().toLowerCase()===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;let k=JSON.parse(localStorage.getItem("owal_keys")||"{}");if(!k.g1){const k1=prompt("أدخل مفتاح Groq الأول (يُحفظ في جهازك فقط):");const k2=prompt("أدخل مفتاح Groq الثاني (اختياري):");if(k1)k.g1=k1.trim();if(k2)k.g2=k2.trim();localStorage.setItem("owal_keys",JSON.stringify(k));}syncUI();$("out").textContent="👑 أهلاً أستاذ علاوي — بيئة التطوير الكاملة والمحركات السحابية نشطة 100%.";}else alert("غير مطابق");}
-function tab(id,el){document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("act"));el.classList.add("act");["home","research","apps","market"].forEach(x=>$(x).style.display=x===id?"block":"none");if(id==="apps")renderApps();if(id==="market")loadMarket();}
-function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("غير مدعوم");const r=new SR();r.lang="ar-IQ";r.onresult=e=>{$("q").value=e.results[0][0].transcript;smartRun();};r.start();}
-async function askCloud(sys,prompt){
- if(!isOwner){const w=await fetch("https://duckduckgo.com"+encodeURIComponent(prompt)).then(x=>x.json()).catch(()=>({}));return (w.AbstractText||"نتيجة البحث العام لـ: "+prompt)+"\n\n💡 سجل الدخول بحساب المالك لتشغيل الذكاء الاصطناعي الكامل.";}
- const pool=[{u:"https://groq.com",k:KEYS.g1,m:"llama-3.3-70b-versatile"},{u:"https://groq.com",k:KEYS.g2,m:"llama-3.3-70b-versatile"},{u:"https://openrouter.ai",k:KEYS.or1,m:"openrouter/free"},{u:"https://openrouter.ai",k:KEYS.or2,m:"openrouter/free"}];
- for(const p of pool){try{const r=await fetch(p.u,{method:"POST",headers:{"Authorization":"Bearer "+p.k,"Content-Type":"application/json"},body:JSON.stringify({model:p.m,messages:[{role:"system",content:sys},{role:"user",content:prompt}]})}).then(x=>x.json());if(r.choices&&r.choices[0]?.message?.content)return r.choices[0].message.content;}catch{}}
- return "تعذر الاتصال بالمحركات، تحقق من الإنترنت.";
+</div>
+<div class="glass"><div class="omni">
+<input type="text" id="q" placeholder="اكتب فكرتك: اصنع لعبة، صمم فيديو، مجسم 3D، بحث، أو ارفع صورة...">
+<label style="cursor:pointer;padding:11px 14px;background:#0f172ae6;border:1px solid #38bdf855;border-radius:14px">📎<input type="file" id="up" hidden accept="image/*,.txt,.md,.json"></label>
+<button onclick="mic()">🎙</button><button class="pri" onclick="launch()">🦉 نفّذ</button>
+</div><div id="upBadge" style="font-size:12px;color:#38bdf8;margin-top:6px"></div></div>
+<div id="workspace" class="studio" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #38bdf833;padding-bottom:10px"><strong id="wsTitle" style="color:#38bdf8"></strong><button onclick="resetHome()">✖ إغلاق الاستوديو</button></div><div id="wsTools" style="margin-top:10px"></div><div id="stage"></div></div><script>
+const $=i=>document.getElementById(i),OWNER="alik98493@gmail.com",IS_LOCAL=location.hostname==="localhost";
+let isOwner=IS_LOCAL||localStorage.getItem("owal_owner")===OWNER,refData="",refName="";
+$("up").onchange=e=>{const f=e.target.files[0];if(!f)return;refName=f.name;const r=new FileReader();r.onload=()=>{refData=r.result;$("upBadge").textContent="📎 مرفق جاهز للمعالجة: "+refName;};if(f.type.startsWith("image/"))r.readAsDataURL(f);else r.readAsText(f);};
+function syncUI(){$("st").textContent=isOwner?"👑 المالك الرسمي (Ali Karim)":"🌍 وضع البحث العام";$("authBtn").textContent=isOwner?"✅ المالك متصل":"🔐 دخول المالك";}
+function ownerAuth(){if(IS_LOCAL)return;const e=prompt("أدخل بريد المالك الرسمي:",OWNER);if(e&&e.trim().toLowerCase()===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;let k=JSON.parse(localStorage.getItem("owal_keys")||"{}");if(!k.g1){const k1=prompt("أدخل مفتاح Groq النشط (يُحفظ بجهازك فقط):");if(k1){k.g1=k1.trim();localStorage.setItem("owal_keys",JSON.stringify(k));}}syncUI();}else alert("غير مطابق");}
+function resetHome(){$("workspace").style.display="none";$("stage").innerHTML="";$("wsTools").innerHTML="";}
+function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const r=new SR();r.lang="ar-IQ";r.onresult=e=>{$("q").value=e.results[0][0].transcript;launch();};r.start();}
+async function brain(sys,prompt){
+ if(IS_LOCAL){const t=new URLSearchParams(location.search).get("t")||"";return await fetch("/api?a=ask",{method:"POST",headers:{"X-Token":t},body:JSON.stringify({role:"مهندس معماري",q:sys+"\n"+prompt})}).then(x=>x.text());}
+ const k=JSON.parse(localStorage.getItem("owal_keys")||"{}");
+ if(isOwner&&k.g1){const r=await fetch("https://groq.com",{method:"POST",headers:{"Authorization":"Bearer "+k.g1,"Content-Type":"application/json"},body:JSON.stringify({model:"llama-3.3-70b-versatile",messages:[{role:"system",content:sys},{role:"user",content:prompt}]})}).then(x=>x.json()).catch(()=>null);if(r?.choices?.[0]?.message?.content)return r.choices[0].message.content;}
+ const w=await fetch("https://duckduckgo.com"+encodeURIComponent(prompt)).then(x=>x.json()).catch(()=>({}));
+ return (w.AbstractText||"نتيجة البحث: "+prompt)+"\n\n💡 سجل الدخول بحساب المالك لتشغيل الاستوديوهات الكاملة.";
 }
-async function smartRun(){const q=$("q").value.trim();if(!q)return;$("mediaBox").innerHTML="";$("out").textContent="🦉 جاري التنفيذ الذكي...";
-if(/صورة|ارسم|تصميم|image/i.test(q)){const u="https://pollinations.ai"+encodeURIComponent(q)+"?width=800&height=500&nologo=true";$("mediaBox").innerHTML=`<img src="${u}"><br><a href="${u}" target="_blank" style="color:#38bdf8">⬇ تحميل الصورة</a>`;$("out").textContent="🎨 تم توليد الصورة بنجاح!";return;}
-if(/لعبة|اصنع|صمم|تطبيق|برنامج|game|build/i.test(q)&&isOwner){const plat=$("plat").value;const code=await askCloud(`Build a complete runnable single-file code for ${plat}. If Web, return pure HTML5/JS starting with <!DOCTYPE html> with neon graphics and sound. No markdown.`,"Build: "+q);const clean=code.replace(/```[a-z]*|```/gi,"").trim();const saved=JSON.parse(localStorage.getItem("owal_apps")||"[]");saved.unshift({name:plat+"_"+Date.now(),plat,code:clean,prompt:q});localStorage.setItem("owal_apps",JSON.stringify(saved));if(plat==="Web"&&clean.includes("<html")){const w=window.open();w.document.write(clean);w.document.close();}$("out").textContent="🚀 تم بناء المشروع وحفظه في (تطبيقاتي) وتشغيله!\n\n"+clean.slice(0,600);return;}
-$("out").textContent=await askCloud("أنت مساعد منصة OWAL الذكية للمؤسس علي كريم. أجب بالعربية بدقة ووضوح.",q);}
-async function doResearch(){const q=$("rq").value.trim();if(!q)return;$("out").textContent="📚 جاري إعداد البحث الأكاديمي الموثق...";$("out").textContent=await askCloud("أنت باحث أكاديمي خبير. اكتب بحثاً علمياً متكاملاً ومنسقاً بعناوين فرعية ومقدمة وتحليل وخاتمة ومراجع مقترحة باللغة العربية الفصحى الرصينة.",q);}
-function exportDoc(){const blob=new Blob(['\ufeff<html dir="rtl"><body style="font-family:Arial;line-height:1.8">'+$("out").innerText.replace(/\n/g,"<br>")+'</body></html>'],{type:"application/msword"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="OWAL_Research_"+Date.now()+".doc";a.click();}
-function renderApps(){const list=JSON.parse(localStorage.getItem("owal_apps")||"[]");$("appsGrid").innerHTML=list.length?list.map((a,i)=>`<div class="card" onclick="openSaved(${i})"><h4>🚀 ${a.name}</h4><small>${a.prompt}</small></div>`).join(""):"لا توجد تطبيقات محفوظة بعد.";}
-function openSaved(i){const a=JSON.parse(localStorage.getItem("owal_apps")||"[]")[i];if(a.plat==="Web"){const w=window.open();w.document.write(a.code);w.document.close();}else $("out").textContent=a.code;}
-async function loadMarket(){$("out").textContent="⏳ جلب الأسعار الحية...";const d=await fetch("https://coingecko.com").then(x=>x.json()).catch(()=>null);$("out").textContent=d?`💰 الذهب الرقمي (XAUT): $${d["tether-gold"]?.usd}\n₿ بيتكوين (BTC): $${d.bitcoin?.usd}\nΞ إيثيريوم (ETH): $${d.ethereum?.usd}`:"تعذر جلب الأسعار";}
-syncUI();
+async function launch(){
+ const q=$("q").value.trim();if(!q&&!refData)return;
+ $("owlBox").classList.add("busy");$("workspace").style.display="block";$("wsTools").innerHTML="";$("stage").textContent="🦉 البومة تحلل طلبك وتجهّز الاستوديو المختص...";
+ try{
+  if(/فيديو|مشهد|حرك|سينما|video|animate/i.test(q)){
+   $("wsTitle").textContent="🎬 استوديو الإنتاج السينمائي والفيديو";
+   $("stage").innerHTML=`<canvas id="vidCv"></canvas><div id="vidTxt" style="margin-top:10px"></div>`;
+   const cv=$("vidCv"),cx=cv.getContext("2d");cv.width=800;cv.height=360;let img=new Image(),t=0;if(refData.startsWith("data:image"))img.src=refData;
+   setInterval(()=>{t+=0.03;cx.fillStyle="#020617";cx.fillRect(0,0,800,360);if(img.complete&&img.src){cx.save();cx.translate(400,180);cx.scale(1+Math.sin(t)*0.08,1+Math.sin(t)*0.08);cx.drawImage(img,-220,-140,440,280);cx.restore();}for(let i=0;i<30;i++){cx.fillStyle="#38bdf888";cx.beginPath();cx.arc((i*73+t*90)%800,(i*41+Math.sin(t+i)*30)%360,3,0,7);cx.fill();}},30);
+   $("vidTxt").textContent=await brain("اكتب سيناريو إخراجي ومؤثرات بصرية وصوتية لمشهد فيديو حول:",q);return;
+  }
+  if(/مجسم|ثلاثي|3d|نحت/i.test(q)){
+   $("wsTitle").textContent="🧊 مختبر النحت والمجسمات ثلاثية الأبعاد (360°)";
+   $("wsTools").innerHTML=`<button onclick="col3d('#38bdf8')">💎 أزرق</button><button onclick="col3d('#f59e0b')">👑 ذهبي</button><button onclick="col3d('#10b981')">🌿 زمردي</button>`;
+   $("stage").innerHTML=`<canvas id="cv3"></canvas>`;const cv=$("cv3"),cx=cv.getContext("2d");cv.width=800;cv.height=360;window.c3="#38bdf8";window.col3d=c=>window.c3=c;let a=0;
+   setInterval(()=>{a+=0.02;cx.fillStyle="#020617";cx.fillRect(0,0,800,360);cx.strokeStyle=window.c3;cx.lineWidth=2;const pts=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([x,y,z])=>{let nx=x*Math.cos(a)-z*Math.sin(a),nz=x*Math.sin(a)+z*Math.cos(a)+3;return [400+nx*180/nz,180+y*180/nz];});[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>{cx.beginPath();cx.moveTo(...pts[i]);cx.lineTo(...pts[j]);cx.stroke();});},25);return;
+  }
+  if(/لعبة|اصنع|صمم|تطبيق|برنامج|game|app/i.test(q)){
+   $("wsTitle").textContent="🚀 استوديو التطوير وبناء الألعاب والتطبيقات";
+   const raw=await brain("Output ONLY complete runnable HTML5/JS code starting with <!DOCTYPE html> with neon graphics, physics, and Web Audio sound. No markdown.",q+(refName?" (Ref: "+refName+")":""));
+   const code=raw.replace(/^🦉 \[[^\]]+\]\s*|```[a-z]*|```/gi,"").trim();
+   $("wsTools").innerHTML=`<button class="pri" onclick="runFrame()">▶ تشغيل ملء الشاشة</button>`;
+   window.lastCode=code;$("stage").innerHTML=`<iframe id="fr"></iframe>`;$("fr").srcdoc=code;
+   window.runFrame=()=>{const w=window.open();w.document.write(window.lastCode);w.document.close();};return;
+  }
+  $("wsTitle").textContent="🧠 مختبر المعرفة والبحوث الذكية";
+  $("wsTools").innerHTML=`<button onclick="dlDoc()">📄 تصدير Word للطباعة</button>`;
+  window.dlDoc=()=>{const b=new Blob(['\ufeff<html dir="rtl"><body>'+$("stage").innerText.replace(/\n/g,"<br>")+'</body></html>'],{type:"application/msword"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="OWAL_Report.doc";a.click();};
+  $("stage").textContent=await brain("أجب بدقة وشمول واحترافية باللغة العربية:",q+(refData&&!refData.startsWith("data:image")?"\nالمرفق:\n"+refData.slice(0,2000):""));
+ }finally{$("owlBox").classList.remove("busy");}
+}
+$("q").onkeydown=e=>{if(e.key==="Enter")launch()};syncUI();
 </script></body></html>
