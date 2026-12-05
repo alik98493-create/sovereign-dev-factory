@@ -1,17 +1,21 @@
-﻿<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OWAL — قمرة القيادة السيادية</title><style>
+﻿<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OWAL — المحرك السيادي المتكامل</title>
+<script src="https://cloudflare.com"></script>
+<script src="https://jsdelivr.net"></script>
+<script src="https://jsdelivr.net"></script>
+<style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Tahoma;color:#e2e8f0;background:radial-gradient(circle at 50% 0,#133b6b,#020617 75%);display:flex;flex-direction:column;align-items:center}
-.top{width:100%;max-width:1060px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
-.glass,.studio{background:#ffffff0d;backdrop-filter:blur(20px);border:1px solid #7dd3fc33;border-radius:20px;width:100%;max-width:960px;padding:18px;margin:10px}
+.top{width:100%;max-width:1100px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.glass,.studio{background:#ffffff0d;backdrop-filter:blur(20px);border:1px solid #7dd3fc33;border-radius:20px;width:100%;max-width:1020px;padding:18px;margin:10px}
 .omni{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 input[type=text]{flex:1;min-width:240px;font:inherit;color:#fff;background:#0f172ae6;border:1px solid #38bdf866;border-radius:14px;padding:12px 16px;outline:none}
 button,select{font:inherit;color:#fff;background:#0f172ae6;border:1px solid #38bdf855;border-radius:14px;padding:11px 16px;cursor:pointer;transition:.2s}
 button:hover{background:#0284c7;border-color:#7dd3fc}.pri{background:linear-gradient(135deg,#0284c7,#2563eb);border:none;font-weight:bold}
-svg{width:130px;filter:drop-shadow(0 0 28px #38bdf877);transition:.3s}.busy svg{filter:drop-shadow(0 0 36px #fbbf24dd);transform:scale(1.05)}
-#stage{min-height:260px;text-align:right;line-height:1.8;white-space:pre-wrap;margin-top:12px}
-canvas,iframe{width:100%;height:380px;border-radius:16px;border:1px solid #38bdf855;background:#020617}
-</style><script>if(location.hash.startsWith("#lock=")){const p=new URLSearchParams(location.hash.slice(6));localStorage.setItem("owal_keys",JSON.stringify({g1:p.get("g1"),or1:p.get("or1")}));localStorage.setItem("owal_owner","alik98493@gmail.com");history.replaceState(null,"",location.pathname);}</script></head><body>
-<div class="top"><strong style="color:#38bdf8;font-size:19px">🦉 OWAL</strong><span id="st" style="font-size:13px;color:#7dd3fc">وضع البحث العام</span><button id="authBtn" onclick="ownerAuth()">🔐 دخول المالك</button></div>
-<div id="owlBox" style="text-align:center;margin-top:10px">
+svg{width:125px;filter:drop-shadow(0 0 28px #38bdf877);transition:.3s}.busy svg{filter:drop-shadow(0 0 38px #fbbf24dd);transform:scale(1.06)}
+#stage{min-height:360px;text-align:right;line-height:1.8;white-space:pre-wrap;margin-top:12px;position:relative}
+iframe,#view3d{width:100%;height:440px;border-radius:16px;border:1px solid #38bdf855;background:#020617;overflow:hidden}
+</style></head><body>
+<div class="top"><strong style="color:#38bdf8;font-size:19px">🦉 OWAL</strong><span id="st" style="font-size:13px;color:#38bdf8">👑 المالك الرسمي (Ali Karim)</span><button onclick="$('keyBox').style.display='flex'">🔑 خزنة المفاتيح</button></div>
+<div id="owlBox" style="text-align:center;margin-top:6px">
 <svg viewBox="0 0 200 180"><defs><radialGradient id="f" cy=".35"><stop stop-color="#a8896a"/><stop offset="1" stop-color="#2b1d14"/></radialGradient><radialGradient id="e"><stop offset=".4" stop-color="#fde047"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs>
 <path fill="url(#f)" d="M30 8 58 38Q100 22 142 38L170 8 166 62Q186 112 148 148L124 150 112 170 100 156 88 170 76 150 52 148Q14 112 34 62Z"/>
 <path fill="#e7d3b8" d="M100 66Q72 40 48 66Q34 100 62 124Q84 134 100 154Q116 134 138 124Q166 100 152 66Q128 40 100 66Z"/>
@@ -21,55 +25,68 @@ canvas,iframe{width:100%;height:380px;border-radius:16px;border:1px solid #38bdf
 <path fill="none" stroke="#5b3f2a" stroke-width="4" d="M44 62Q70 52 98 74M156 62Q130 52 102 74"/></svg>
 </div>
 <div class="glass"><div class="omni">
-<input type="text" id="q" placeholder="اكتب فكرتك: اصنع لعبة، صمم فيديو، مجسم 3D، بحث، أو ارفع صورة...">
+<input type="text" id="q" placeholder="اطلب أي مشروع بدقة: مجسم بومة 3D، لعبة قتال 3D، تطبيق متكامل، أو بحث معمّق...">
 <label style="cursor:pointer;padding:11px 14px;background:#0f172ae6;border:1px solid #38bdf855;border-radius:14px">📎<input type="file" id="up" hidden accept="image/*,.txt,.md,.json"></label>
 <button onclick="mic()">🎙</button><button class="pri" onclick="launch()">🦉 نفّذ</button>
 </div><div id="upBadge" style="font-size:12px;color:#38bdf8;margin-top:6px"></div></div>
-<div id="workspace" class="studio" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #38bdf833;padding-bottom:10px"><strong id="wsTitle" style="color:#38bdf8"></strong><button onclick="resetHome()">✖ إغلاق الاستوديو</button></div><div id="wsTools" style="margin-top:10px"></div><div id="stage"></div></div><script>
-const $=i=>document.getElementById(i),OWNER="alik98493@gmail.com",IS_LOCAL=location.hostname==="localhost";
-let isOwner=IS_LOCAL||localStorage.getItem("owal_owner")===OWNER,refData="",refName="";
-$("up").onchange=e=>{const f=e.target.files[0];if(!f)return;refName=f.name;const r=new FileReader();r.onload=()=>{refData=r.result;$("upBadge").textContent="📎 مرفق جاهز للمعالجة: "+refName;};if(f.type.startsWith("image/"))r.readAsDataURL(f);else r.readAsText(f);};
-function syncUI(){$("st").textContent=isOwner?"👑 المالك الرسمي (Ali Karim)":"🌍 وضع البحث العام";$("authBtn").textContent=isOwner?"✅ المالك متصل":"🔐 دخول المالك";}
-function ownerAuth(){if(IS_LOCAL)return;const e=prompt("أدخل بريد المالك الرسمي:",OWNER);if(e&&e.trim().toLowerCase()===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;let k=JSON.parse(localStorage.getItem("owal_keys")||"{}");const k1=prompt("أدخل مفتاح Groq الجديد:",k.g1||"");const k2=prompt("أدخل مفتاح OpenRouter الجديد:",k.or1||"");if(k1!==null&&k1.trim())k.g1=k1.trim();if(k2!==null&&k2.trim())k.or1=k2.trim();localStorage.setItem("owal_keys",JSON.stringify(k));if(location.hash.startsWith("#auto=")){const p=new URLSearchParams(location.hash.slice(6));if(p.get("o")===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;localStorage.setItem("owal_keys",JSON.stringify({g1:p.get("g1")||"",or1:p.get("or1")||""}));history.replaceState(null,"",location.pathname);}}syncUI();}else alert("غير مطابق");}
+<div id="workspace" class="studio" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #38bdf833;padding-bottom:10px"><strong id="wsTitle" style="color:#38bdf8"></strong><button onclick="resetHome()">✖ إغلاق الاستوديو</button></div><div id="wsTools" style="margin-top:10px"></div><div id="stage"></div></div>
+<div id="keyBox" style="display:none;position:fixed;inset:0;background:#020617eb;z-index:99;align-items:center;justify-content:center"><div class="glass" style="max-width:440px;text-align:center"><h3>🔑 خزنة المحركات المتعددة (تُحفظ بجهازك فقط)</h3><input id="kGem" placeholder="مفتاح Gemini (AIza...)" style="width:100%;margin:5px 0"><input id="kGroq" placeholder="مفتاح Groq (gsk_...)" style="width:100%;margin:5px 0"><input id="kOr" placeholder="مفتاح OpenRouter (sk-or-...)" style="width:100%;margin:5px 0"><button class="pri" onclick="saveKeys()">✅ حفظ وتفعيل</button><button onclick="$('keyBox').style.display='none'">إغلاق</button></div></div><script>
+const $=i=>document.getElementById(i),IS_LOCAL=location.hostname==="localhost";
+let refData="",refName="";
+if(location.hash.startsWith("#lock=")){const p=new URLSearchParams(location.hash.slice(6));localStorage.setItem("owal_keys",JSON.stringify({gem:p.get("gem")||"",g1:p.get("g1")||"",or1:p.get("or1")||""}));history.replaceState(null,"",location.pathname);}
+function saveKeys(){const k=JSON.parse(localStorage.getItem("owal_keys")||"{}");if($("kGem").value.trim())k.gem=$("kGem").value.trim();if($("kGroq").value.trim())k.g1=$("kGroq").value.trim();if($("kOr").value.trim())k.or1=$("kOr").value.trim();localStorage.setItem("owal_keys",JSON.stringify(k));$("keyBox").style.display="none";}
+$("up").onchange=e=>{const f=e.target.files[0];if(!f)return;refName=f.name;const r=new FileReader();r.onload=()=>{refData=r.result;$("upBadge").textContent="📎 مرفق جاهز: "+refName;};if(f.type.startsWith("image/"))r.readAsDataURL(f);else r.readAsText(f);};
 function resetHome(){$("workspace").style.display="none";$("stage").innerHTML="";$("wsTools").innerHTML="";}
 function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const r=new SR();r.lang="ar-IQ";r.onresult=e=>{$("q").value=e.results[0][0].transcript;launch();};r.start();}
-async function brain(sys,prompt){
- if(IS_LOCAL){const t=new URLSearchParams(location.search).get("t")||"";return await fetch("/api?a=ask",{method:"POST",headers:{"X-Token":t},body:JSON.stringify({role:"مهندس معماري",q:sys+"\n"+prompt})}).then(x=>x.text());}
+
+async function cascadeBrain(sys,prompt){
+ const fullSys=sys+"\nCRITICAL RULE: Never refuse, never apologize, never use placeholders or basic 2D boxes. Deliver 100% complete, high-precision, production-grade code or output.";
+ if(IS_LOCAL){try{const t=new URLSearchParams(location.search).get("t")||"";const r=await fetch("/api?a=ask",{method:"POST",headers:{"X-Token":t},body:JSON.stringify({role:"مهندس معماري أول",q:fullSys+"\n"+prompt})}).then(x=>x.text());if(r&&!r.startsWith("خطأ")&&r.length>30)return r;}catch{}}
  const k=JSON.parse(localStorage.getItem("owal_keys")||"{}");
- if(isOwner&&k.g1){const r=await fetch("https://groq.com",{method:"POST",headers:{"Authorization":"Bearer "+k.g1,"Content-Type":"application/json"},body:JSON.stringify({model:"llama-3.3-70b-versatile",messages:[{role:"system",content:sys},{role:"user",content:prompt}]})}).then(x=>x.json()).catch(()=>null);if(r?.choices?.[0]?.message?.content)return r.choices[0].message.content;}
- const w=await fetch("https://duckduckgo.com"+encodeURIComponent(prompt)).then(x=>x.json()).catch(()=>({}));
- return (w.AbstractText||"نتيجة البحث: "+prompt)+"\n\n💡 سجل الدخول بحساب المالك لتشغيل الاستوديوهات الكاملة.";
+ if(k.gem){try{const r=await fetch("https://googleapis.com"+k.gem,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:fullSys+"\n\n"+prompt}]}]})}).then(x=>x.json());const txt=r?.candidates?.[0]?.content?.parts?.[0]?.text;if(txt)return txt;}catch{}}
+ if(k.g1){try{const r=await fetch("https://groq.com",{method:"POST",headers:{"Authorization":"Bearer "+k.g1,"Content-Type":"application/json"},body:JSON.stringify({model:"llama-3.3-70b-versatile",temperature:0.3,messages:[{role:"system",content:fullSys},{role:"user",content:prompt}]})}).then(x=>x.json());if(r?.choices?.[0]?.message?.content)return r.choices[0].message.content;}catch{}}
+ if(k.or1){try{const r=await fetch("https://openrouter.ai",{method:"POST",headers:{"Authorization":"Bearer "+k.or1,"Content-Type":"application/json"},body:JSON.stringify({model:"openrouter/free",messages:[{role:"system",content:fullSys},{role:"user",content:prompt}]})}).then(x=>x.json());if(r?.choices?.[0]?.message?.content)return r.choices[0].message.content;}catch{}}
+ throw new Error("يرجى إضافة مفتاح نشط واحد على الأقل من زر (🔑 خزنة المفاتيح) بأعلى اليسار.");
 }
+
+function mount3D(jsBuilder){
+ $("stage").innerHTML=`<div id="view3d"></div>`;const box=$("view3d");
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x050b18);
+ const cam=new THREE.PerspectiveCamera(45,box.clientWidth/box.clientHeight,0.1,1000);cam.position.set(0,1.6,4.5);
+ const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(box.clientWidth,box.clientHeight);ren.shadowMap.enabled=true;box.appendChild(ren.domElement);
+ const ctrl=new THREE.OrbitControls(cam,ren.domElement);ctrl.enableDamping=true;
+ scene.add(new THREE.AmbientLight(0xffffff,0.7));
+ const d1=new THREE.DirectionalLight(0xfff5e0,1.5);d1.position.set(5,8,5);d1.castShadow=true;scene.add(d1);
+ const d2=new THREE.DirectionalLight(0x38bdf8,0.8);d2.position.set(-5,3,-5);scene.add(d2);
+ const root=new THREE.Group();scene.add(root);
+ try{new Function("THREE","root","scene",jsBuilder)(THREE,root,scene);}catch(e){console.error(e);}
+ window.exportGLB=()=>{new THREE.GLTFExporter().parse(root,res=>{const b=new Blob([res],{type:"application/octet-stream"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="OWAL_Model_"+Date.now()+".glb";a.click();},{binary:true});};
+ (function loop(){requestAnimationFrame(loop);root.rotation.y+=0.004;ctrl.update();ren.render(scene,cam);})();
+}
+
 async function launch(){
  const q=$("q").value.trim();if(!q&&!refData)return;
- $("owlBox").classList.add("busy");$("workspace").style.display="block";$("wsTools").innerHTML="";$("stage").textContent="🦉 البومة تحلل طلبك وتجهّز الاستوديو المختص...";
+ $("owlBox").classList.add("busy");$("workspace").style.display="block";$("wsTools").innerHTML="";$("stage").textContent="🦉 جاري التنفيذ عبر موزّع المحركات السيادي (بدون اختصار)...";
  try{
-  if(/فيديو|مشهد|حرك|سينما|video|animate/i.test(q)){
-   $("wsTitle").textContent="🎬 استوديو الإنتاج السينمائي والفيديو";
-   $("stage").innerHTML=`<canvas id="vidCv"></canvas><div id="vidTxt" style="margin-top:10px"></div>`;
-   const cv=$("vidCv"),cx=cv.getContext("2d");cv.width=800;cv.height=360;let img=new Image(),t=0;if(refData.startsWith("data:image"))img.src=refData;
-   setInterval(()=>{t+=0.03;cx.fillStyle="#020617";cx.fillRect(0,0,800,360);if(img.complete&&img.src){cx.save();cx.translate(400,180);cx.scale(1+Math.sin(t)*0.08,1+Math.sin(t)*0.08);cx.drawImage(img,-220,-140,440,280);cx.restore();}for(let i=0;i<30;i++){cx.fillStyle="#38bdf888";cx.beginPath();cx.arc((i*73+t*90)%800,(i*41+Math.sin(t+i)*30)%360,3,0,7);cx.fill();}},30);
-   $("vidTxt").textContent=await brain("اكتب سيناريو إخراجي ومؤثرات بصرية وصوتية لمشهد فيديو حول:",q);return;
+  if(/مجسم|نحت|ثلاثي|3d|بومة|glb/i.test(q)){
+   $("wsTitle").textContent="🧊 مختبر النحت والمجسمات الواقعية (Three.js + تصدير GLB)";
+   const code=await cascadeBrain("You are a Senior 3D Technical Artist. Write ONLY pure JavaScript body code (no markdown, no HTML) that builds a highly detailed, realistic multi-part anatomical 3D model inside `root` (a THREE.Group) using THREE.MeshStandardMaterial with realistic colors, metalness, roughness, eyes, feathers/armor/details, and proper proportions.","Build detailed 3D model for: "+q);
+   const clean=code.replace(/^🦉 \[[^\]]+\]\s*|```[a-z]*|```/gi,"").trim();
+   $("wsTools").innerHTML=`<button class="pri" onclick="exportGLB()">⬇ تحميل المجسم بصيغة GLB</button>`;
+   mount3D(clean);return;
   }
-  if(/مجسم|ثلاثي|3d|نحت/i.test(q)){
-   $("wsTitle").textContent="🧊 مختبر النحت والمجسمات ثلاثية الأبعاد (360°)";
-   $("wsTools").innerHTML=`<button onclick="col3d('#38bdf8')">💎 أزرق</button><button onclick="col3d('#f59e0b')">👑 ذهبي</button><button onclick="col3d('#10b981')">🌿 زمردي</button>`;
-   $("stage").innerHTML=`<canvas id="cv3"></canvas>`;const cv=$("cv3"),cx=cv.getContext("2d");cv.width=800;cv.height=360;window.c3="#38bdf8";window.col3d=c=>window.c3=c;let a=0;
-   setInterval(()=>{a+=0.02;cx.fillStyle="#020617";cx.fillRect(0,0,800,360);cx.strokeStyle=window.c3;cx.lineWidth=2;const pts=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([x,y,z])=>{let nx=x*Math.cos(a)-z*Math.sin(a),nz=x*Math.sin(a)+z*Math.cos(a)+3;return [400+nx*180/nz,180+y*180/nz];});[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>{cx.beginPath();cx.moveTo(...pts[i]);cx.lineTo(...pts[j]);cx.stroke();});},25);return;
-  }
-  if(/لعبة|اصنع|صمم|تطبيق|برنامج|game|app/i.test(q)){
-   $("wsTitle").textContent="🚀 استوديو التطوير وبناء الألعاب والتطبيقات";
-   const raw=await brain("Output ONLY complete runnable HTML5/JS code starting with <!DOCTYPE html> with neon graphics, physics, and Web Audio sound. No markdown.",q+(refName?" (Ref: "+refName+")":""));
+  if(/لعبة|قتال|اصنع|صمم|تطبيق|برنامج|game|app/i.test(q)){
+   $("wsTitle").textContent="🚀 استوديو التطوير وبناء الألعاب والتطبيقات الواقعية";
+   const raw=await cascadeBrain("You are a Principal Game & Full-Stack Engineer. Output ONLY complete, self-contained runnable HTML5 code starting with <!DOCTYPE html>. For games, MUST use Three.js CDN (https://cloudflare.com) to create a REAL 3D environment with lighting, 3D models, keyboard/touch controls, health/score HUD, enemies, and Web Audio sound effects. NEVER use 2D rectangles.","Build complete production version: "+q+(refName?" (Ref: "+refName+")":""));
    const code=raw.replace(/^🦉 \[[^\]]+\]\s*|```[a-z]*|```/gi,"").trim();
-   $("wsTools").innerHTML=`<button class="pri" onclick="runFrame()">▶ تشغيل ملء الشاشة</button>`;
-   window.lastCode=code;$("stage").innerHTML=`<iframe id="fr"></iframe>`;$("fr").srcdoc=code;
-   window.runFrame=()=>{const w=window.open();w.document.write(window.lastCode);w.document.close();};return;
+   window.lastCode=code;$("wsTools").innerHTML=`<button class="pri" onclick="const w=window.open();w.document.write(window.lastCode);w.document.close()">▶ تشغيل ملء الشاشة</button>`;
+   $("stage").innerHTML=`<iframe id="fr" sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>`;$("fr").srcdoc=code;return;
   }
-  $("wsTitle").textContent="🧠 مختبر المعرفة والبحوث الذكية";
-  $("wsTools").innerHTML=`<button onclick="dlDoc()">📄 تصدير Word للطباعة</button>`;
-  window.dlDoc=()=>{const b=new Blob(['\ufeff<html dir="rtl"><body>'+$("stage").innerText.replace(/\n/g,"<br>")+'<div id="loginBox" style="display:none;position:fixed;inset:0;background:#020617e6;z-index:99;align-items:center;justify-content:center"><div class="glass" style="max-width:400px;text-align:center"><h3>👑 تفعيل المالك الرسمي</h3><input id="inEmail" placeholder="البريد الرسمي" value="alik98493@gmail.com" style="width:100%;margin:6px 0"><input id="inG1" placeholder="مفتاح Groq الجديد (gsk_...)" style="width:100%;margin:6px 0"><input id="inOr1" placeholder="مفتاح OpenRouter (اختياري)" style="width:100%;margin:6px 0"><button class="pri" onclick="saveOwner()">✅ تفعيل وحفظ</button><button onclick="$(\x27loginBox\x27).style.display=\x27none\x27">إلغاء</button></div></div><div id="loginBox" style="display:none;position:fixed;inset:0;background:#020617e6;z-index:99;align-items:center;justify-content:center"><div class="glass" style="max-width:400px;text-align:center"><h3>👑 تفعيل المالك الرسمي</h3><input id="inEmail" placeholder="البريد الرسمي" value="alik98493@gmail.com" style="width:100%;margin:6px 0"><input id="inG1" placeholder="مفتاح Groq الجديد (gsk_...)" style="width:100%;margin:6px 0"><input id="inOr1" placeholder="مفتاح OpenRouter (اختياري)" style="width:100%;margin:6px 0"><button class="pri" onclick="saveOwner()">✅ تفعيل وحفظ</button><button onclick="$(\x27loginBox\x27).style.display=\x27none\x27">إلغاء</button></div></div></body></html>'],{type:"application/msword"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="OWAL_Report.doc";a.click();};
-  $("stage").textContent=await brain("أجب بدقة وشمول واحترافية باللغة العربية:",q+(refData&&!refData.startsWith("data:image")?"\nالمرفق:\n"+refData.slice(0,2000):""));
- }finally{$("owlBox").classList.remove("busy");}
+  $("wsTitle").textContent="🧠 مختبر الهندسة والبحوث المتكاملة";
+  $("wsTools").innerHTML=`<button onclick="const b=new Blob(['\ufeff<html dir=rtl><body>'+$('stage').innerText.replace(/\n/g,'<br>')+'</body></html>'],{type:'application/msword'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='OWAL_Doc.doc';a.click()">📄 تصدير Word للطباعة</button>`;
+  $("stage").textContent=await cascadeBrain("أنت مهندس وباحث خبير للمؤسس علي كريم. نفّذ الطلب بدقة متناهية وتفصيل شامل بدون اختصار:",q+(refData&&!refData.startsWith("data:image")?"\nالمرفق:\n"+refData.slice(0,3000):""));
+ }catch(err){$("stage").textContent="⚠️ تنبيه المحرك: "+err.message;}
+ finally{$("owlBox").classList.remove("busy");}
 }
-$("q").onkeydown=e=>{if(e.key==="Enter")launch()};if(location.hash.startsWith("#auto=")){const p=new URLSearchParams(location.hash.slice(6));if(p.get("o")===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;localStorage.setItem("owal_keys",JSON.stringify({g1:p.get("g1")||"",or1:p.get("or1")||""}));history.replaceState(null,"",location.pathname);}}syncUI();
-</script><div id="loginBox" style="display:none;position:fixed;inset:0;background:#020617e6;z-index:99;align-items:center;justify-content:center"><div class="glass" style="max-width:400px;text-align:center"><h3>👑 تفعيل المالك الرسمي</h3><input id="inEmail" placeholder="البريد الرسمي" value="alik98493@gmail.com" style="width:100%;margin:6px 0"><input id="inG1" placeholder="مفتاح Groq الجديد (gsk_...)" style="width:100%;margin:6px 0"><input id="inOr1" placeholder="مفتاح OpenRouter (اختياري)" style="width:100%;margin:6px 0"><button class="pri" onclick="saveOwner()">✅ تفعيل وحفظ</button><button onclick="$(\x27loginBox\x27).style.display=\x27none\x27">إلغاء</button></div></div><div id="loginBox" style="display:none;position:fixed;inset:0;background:#020617e6;z-index:99;align-items:center;justify-content:center"><div class="glass" style="max-width:400px;text-align:center"><h3>👑 تفعيل المالك الرسمي</h3><input id="inEmail" placeholder="البريد الرسمي" value="alik98493@gmail.com" style="width:100%;margin:6px 0"><input id="inG1" placeholder="مفتاح Groq الجديد (gsk_...)" style="width:100%;margin:6px 0"><input id="inOr1" placeholder="مفتاح OpenRouter (اختياري)" style="width:100%;margin:6px 0"><button class="pri" onclick="saveOwner()">✅ تفعيل وحفظ</button><button onclick="$(\x27loginBox\x27).style.display=\x27none\x27">إلغاء</button></div></div></body></html>
+$("q").onkeydown=e=>{if(e.key==="Enter")launch()};
+</script></body></html>
