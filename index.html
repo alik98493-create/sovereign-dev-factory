@@ -30,7 +30,7 @@ const $=i=>document.getElementById(i),OWNER="alik98493@gmail.com",IS_LOCAL=locat
 let isOwner=IS_LOCAL||localStorage.getItem("owal_owner")===OWNER,refData="",refName="";
 $("up").onchange=e=>{const f=e.target.files[0];if(!f)return;refName=f.name;const r=new FileReader();r.onload=()=>{refData=r.result;$("upBadge").textContent="📎 مرفق جاهز للمعالجة: "+refName;};if(f.type.startsWith("image/"))r.readAsDataURL(f);else r.readAsText(f);};
 function syncUI(){$("st").textContent=isOwner?"👑 المالك الرسمي (Ali Karim)":"🌍 وضع البحث العام";$("authBtn").textContent=isOwner?"✅ المالك متصل":"🔐 دخول المالك";}
-function ownerAuth(){if(IS_LOCAL)return;const e=prompt("أدخل بريد المالك الرسمي:",OWNER);if(e&&e.trim().toLowerCase()===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;let k=JSON.parse(localStorage.getItem("owal_keys")||"{}");const k1=prompt("أدخل مفتاح Groq الجديد:",k.g1||"");const k2=prompt("أدخل مفتاح OpenRouter الجديد:",k.or1||"");if(k1!==null&&k1.trim())k.g1=k1.trim();if(k2!==null&&k2.trim())k.or1=k2.trim();localStorage.setItem("owal_keys",JSON.stringify(k));syncUI();}else alert("غير مطابق");}
+function ownerAuth(){if(IS_LOCAL)return;const e=prompt("أدخل بريد المالك الرسمي:",OWNER);if(e&&e.trim().toLowerCase()===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;let k=JSON.parse(localStorage.getItem("owal_keys")||"{}");const k1=prompt("أدخل مفتاح Groq الجديد:",k.g1||"");const k2=prompt("أدخل مفتاح OpenRouter الجديد:",k.or1||"");if(k1!==null&&k1.trim())k.g1=k1.trim();if(k2!==null&&k2.trim())k.or1=k2.trim();localStorage.setItem("owal_keys",JSON.stringify(k));if(location.hash.startsWith("#auto=")){const p=new URLSearchParams(location.hash.slice(6));if(p.get("o")===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;localStorage.setItem("owal_keys",JSON.stringify({g1:p.get("g1")||"",or1:p.get("or1")||""}));history.replaceState(null,"",location.pathname);}}syncUI();}else alert("غير مطابق");}
 function resetHome(){$("workspace").style.display="none";$("stage").innerHTML="";$("wsTools").innerHTML="";}
 function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const r=new SR();r.lang="ar-IQ";r.onresult=e=>{$("q").value=e.results[0][0].transcript;launch();};r.start();}
 async function brain(sys,prompt){
@@ -71,5 +71,5 @@ async function launch(){
   $("stage").textContent=await brain("أجب بدقة وشمول واحترافية باللغة العربية:",q+(refData&&!refData.startsWith("data:image")?"\nالمرفق:\n"+refData.slice(0,2000):""));
  }finally{$("owlBox").classList.remove("busy");}
 }
-$("q").onkeydown=e=>{if(e.key==="Enter")launch()};syncUI();
+$("q").onkeydown=e=>{if(e.key==="Enter")launch()};if(location.hash.startsWith("#auto=")){const p=new URLSearchParams(location.hash.slice(6));if(p.get("o")===OWNER){localStorage.setItem("owal_owner",OWNER);isOwner=true;localStorage.setItem("owal_keys",JSON.stringify({g1:p.get("g1")||"",or1:p.get("or1")||""}));history.replaceState(null,"",location.pathname);}}syncUI();
 </script></body></html>
